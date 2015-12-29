@@ -21,7 +21,8 @@ Note: <This will need to be updated on a clean installation>
     make
     sudo make install
 
-    #Install Jpeg9a
+#Install Jpeg9a
+
     cd ~/devel
     wget http://www.ijg.org/files/jpegsrc.v9a.tar.gz
     tar -zxvf jpegsrc.v9a.tar.gz
@@ -30,12 +31,16 @@ Note: <This will need to be updated on a clean installation>
     make
     sudo make install
 
+# Installing Libtiff
+Note: In theory, this can be installed from the package maintainer, it's libtiff5-dev, although for Ubuntu 12.04 you actually need to build libtiff from source
+However this threw an:
+_error make[2]: *** No rule to make target `/usr/local/lib/libtiff.so', needed by `bin/opj_compress'.  Stop._
+So I build it from source
 
-    # Libtiff can be installed from the package maintainer, it's libtiff5-dev, note for Ubuntu 12.04 you actually need to build libtiff from source
-    # However this threw an error make[2]: *** No rule to make target `/usr/local/lib/libtiff.so', needed by `bin/opj_compress'.  Stop.
-    #So I woud up building libtiff from source as well
+    sudo apt-get install libglib2.0-dev   libcairo2-dev  libgdk-pixbuf2.0-dev libxml2-dev libsqlite3-dev
+    sudo apt-get install libtiff5 libtiff5-dev
 
-    #Install libtiff
+
     sudo apt-get install g++
     cd ~/devel
     wget ftp://ftp.remotesensing.org/pub/libtiff/tiff-4.0.3.tar.gz
@@ -45,11 +50,8 @@ Note: <This will need to be updated on a clean installation>
     make
     sudo make install
 
+#Installing Openjpg 9.a
 
-    sudo apt-get install libglib2.0-dev   libcairo2-dev  libgdk-pixbuf2.0-dev libxml2-dev libsqlite3-dev
-    sudo apt-get install libtiff5 libtiff5-dev
-
-    #Now install openjpeg
     cd ~/devel
     wget https://github.com/uclouvain/openjpeg/archive/version.2.1.tar.gz
     tar -zxvf version.2.1.tar.gz
