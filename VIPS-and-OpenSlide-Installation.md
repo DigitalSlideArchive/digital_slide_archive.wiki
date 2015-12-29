@@ -75,6 +75,35 @@ So I build it from source
     cd ..
 
 
-    #Finally build VIPS which builds against everything else
+#VIPS
+...finally build VIPS which builds against everything else
+I am posting instructions for both 7.42 and also 8.1, as this feature is key for our use case:
+Rewritten TIFF pyramid creator
 
+The libvips TIFF pyramid code was very old and crusty, and based on tiles. The fancy strip-based pyramid code from dzsave has been reworked and patched into the TIFF writer, and it's now 3x to 4x faster. 
+
+ 
+    wget http://www.vips.ecs.soton.ac.uk/supported/7.42/vips-7.42.3.tar.gz
+    tar xvzf vips-7.42.3.tar.gz
+    cd vips-7.42.3
+    ./configure
+    make 
+    sudo make install
+    cd ..
+ 
+    ###########OR PREFERRED
+
+    cd ~/devel
+    wget http://www.vips.ecs.soton.ac.uk/supported/8.1/vips-8.1.1.tar.gz
+    tar -zxvf vips-8.1.1.tar.gz
+    cd vips-8.1.1
+  
+
+
+To Do:  
+Need to look into the vips8 python overrides and see what benefits this would have
+From build instuctions for VIPS:
+   build vips7 Python binding:             yes
+   install vips8 Python overrides:         no
+   (requires pygobject-3.12.0 or later)
 
