@@ -97,7 +97,14 @@ The libvips TIFF pyramid code was very old and crusty, and based on tiles. The f
     wget http://www.vips.ecs.soton.ac.uk/supported/8.1/vips-8.1.1.tar.gz
     tar -zxvf vips-8.1.1.tar.gz
     cd vips-8.1.1
-  
+    ./configure
+    make
+    sudo make install
+
+
+    ##These dependencies were installed , but the current system is not a fresh install so not all of these may be necessary
+    #  sudo apt-get install build-essential pkg-config glib2.0-dev libxml2-dev gobject-introspection python-gi-dev libgirepository1.0-dev
+    #sudo apt-get install libtiff5-dev libjpeg-turbo8-dev libgsf-1-dev
 
 
 To Do:  
