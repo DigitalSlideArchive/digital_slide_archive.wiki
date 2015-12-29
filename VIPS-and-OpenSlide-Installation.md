@@ -9,7 +9,8 @@ This may be overkill, but I built zlib, and jpeg from source
 
 Note: <This will need to be updated on a clean installation>
 
-    #Install ZLIB
+#Install ZLIB
+
     sudo apt-get install make
     mkdir devel
     cd devel
