@@ -31,6 +31,21 @@ Note: <This will need to be updated on a clean installation>
     make
     sudo make install
 
+#Installing Openjpg 9.a
+
+    cd ~/devel
+    wget https://github.com/uclouvain/openjpeg/archive/version.2.1.tar.gz
+    tar -zxvf version.2.1.tar.gz
+    sudo apt-get install cmake
+    cd openjpeg-version.2.1
+    sudo apt-get install cmake
+    cmake .
+    make
+    sudo make install
+   
+
+##Please Note, you must follow this install order, or libtiff doesn't get the proper libraries and so won't decode certain JPEG formats
+
 # Installing Libtiff
 Note: In theory, this can be installed from the package maintainer, it's libtiff5-dev, although for Ubuntu 12.04 you actually need to build libtiff from source
 However this threw an:
@@ -50,18 +65,6 @@ So I build it from source
     make
     sudo make install
 
-#Installing Openjpg 9.a
-
-    cd ~/devel
-    wget https://github.com/uclouvain/openjpeg/archive/version.2.1.tar.gz
-    tar -zxvf version.2.1.tar.gz
-    sudo apt-get install cmake
-    cd openjpeg-version.2.1
-    sudo apt-get install cmake
-    cmake .
-    make
-    sudo make install
-   
     #openslide
     sudo apt-get install autoconf libtool  automake libtool pkg-config 
     cd ~/devel
