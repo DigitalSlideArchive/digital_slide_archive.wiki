@@ -42,6 +42,7 @@ Note: <This will need to be updated on a clean installation>
     cmake .
     make
     sudo make install
+    sudo ldconfig
    
 
 ##Please Note, you must follow this install order, or libtiff doesn't get the proper libraries and so won't decode certain JPEG formats
@@ -64,17 +65,21 @@ So I build it from source
     ./configure
     make
     sudo make install
+    sudo ldconfig
 
-    #openslide
+# Installing OpenSlide
+
     sudo apt-get install autoconf libtool  automake libtool pkg-config 
     cd ~/devel
 
-    git clone git://github.com/openslide/openslide.git
-    cd openslide
-    autoreconf -i 
+    wget -O openslide-3.4.1.tar.gz https://github.com/openslide/openslide/archive/v3.4.1.tar.gz
+    tar -zxf openslide-3.4.1.tar.gz
+    cd openslide-3.4.1
+    autoreconf -i
     ./configure
     make
     sudo make install
+    sudo ldconfig
     cd ..
 
 
