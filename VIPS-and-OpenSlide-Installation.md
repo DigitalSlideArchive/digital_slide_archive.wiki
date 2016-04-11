@@ -62,7 +62,9 @@ So I build it from source
     wget ftp://ftp.remotesensing.org/pub/libtiff/tiff-4.0.3.tar.gz
     tar -zxvf tiff-4.0.3.tar.gz
     cd tiff-4.0.3/
-    ./configure
+##    ./configure
+
+./configure --with-jpeg-include-dir=/usr/local/include/ --with-jpeg-lib-dir=/usr/local/lib/
     make
     sudo make install
     sudo ldconfig
