@@ -19,34 +19,35 @@ I am running this line by line, I attached the SH file as well although this has
     sudo apt-get install --force-yes -y libtiff5-dev libjpeg8-dev zlib1g-dev libfreetype6-dev liblcms2-dev libwebp-dev tcl8.6-dev tk8.6-dev python-tk libvips-tools libglib2.0-dev libjpeg-dev libxml2-dev libpng12-dev autoconf automake libtool pkg-config libcairo2-dev libgdk-pixbuf2.0-dev libxml2-dev libsqlite3-dev
     sudo apt-get install --force-yes -y pandoc pandoc-citeproc
 
-wget -O get-pip.py https://bootstrap.pypa.io/get-pip.py
-sudo python get-pip.py
+    wget -O get-pip.py https://bootstrap.pypa.io/get-pip.py
+    sudo python get-pip.py
 
-sudo service docker start
+    sudo service docker start
+    ## I changed this to install to /var/local/dsa
+    #main_path=$HOME
+    main_path=/var/local/dsa
+    sudo chown dgutman:dgutman $main_path
+    GIRDER_VERSION=f6d29825c42295ca29e45a0f1164ffb070bc795c
+    GIRDER_WORKER_VERSION=508693448f97d4b8ee229429c4db6a89e4aa0d58
 
-main_path=$HOME
+    girder_path=$main_path/girder
+    mkdir $girder_path
+    git clone https://github.com/girder/girder.git $girder_path && git -C $girder_path checkout $GIRDER_VERSION
 
-GIRDER_VERSION=f6d29825c42295ca29e45a0f1164ffb070bc795c
-GIRDER_WORKER_VERSION=508693448f97d4b8ee229429c4db6a89e4aa0d58
+    build_path=$main_path/build
+    mkdir $build_path
 
-girder_path=$main_path/girder
-mkdir $girder_path
-git clone https://github.com/girder/girder.git $girder_path && git -C $girder_path checkout $GIRDER_VERSION
+    CACHE=$build_path CMAKE_VERSION=3.1.0 CMAKE_SHORT_VERSION=3.1 source $girder_path/scripts/install_cmake.sh
+    cmake --version
 
-build_path=$main_path/build
-mkdir $build_path
-
-CACHE=$build_path CMAKE_VERSION=3.1.0 CMAKE_SHORT_VERSION=3.1 source $girder_path/scripts/install_cmake.sh
-cmake --version
-
-# There is an issue with the OpenJPEG library included with Ubuntu 14.04,
-# so install it from source.
-cd $build_path
-wget -O openjpeg-1.5.2.tar.gz https://github.com/uclouvain/openjpeg/archive/version.1.5.2.tar.gz
-tar -zxf openjpeg-1.5.2.tar.gz
-cd openjpeg-version.1.5.2
-cmake .
-make
+    # There is an issue with the OpenJPEG library included with Ubuntu 14.04,
+    # so install it from source.
+    cd $build_path
+    wget -O openjpeg-1.5.2.tar.gz https://github.com/uclouvain/openjpeg/archive/version.1.5.2.tar.gz
+    tar -zxf openjpeg-1.5.2.tar.gz
+    cd openjpeg-version.1.5.2
+    cmake .
+    make
 sudo make install
 sudo ldconfig
 cd $main_path
