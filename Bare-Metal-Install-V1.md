@@ -1,23 +1,23 @@
 We are attempting to install Girder/DSA on a freshly provisioned machine running Ubuntu 14.04
 
-I was running this line by line
+I am running this line by line, I attached the SH file as well although this hasn't been fully vetted
 
-#!/bin/bash
+
 
     sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv EA312927
     echo "deb http://repo.mongodb.org/apt/ubuntu trusty/mongodb-org/3.2 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-3.2.list
 
-sudo apt-key adv --keyserver hkp://p80.pool.sks-keyservers.net:80 --recv-keys 58118E89F3A912897C070ADBF76221572C52609D
-echo "deb https://apt.dockerproject.org/repo ubuntu-trusty main"  | sudo tee /etc/apt/sources.list.d/docker.list
+    sudo apt-key adv --keyserver hkp://p80.pool.sks-keyservers.net:80 --recv-keys 58118E89F3A912897C070ADBF76221572C52609D
+    echo "deb https://apt.dockerproject.org/repo ubuntu-trusty main"  | sudo tee /etc/apt/sources.list.d/docker.list
 
-curl -sL https://deb.nodesource.com/setup_4.x | sudo -E bash -
+    curl -sL https://deb.nodesource.com/setup_4.x | sudo -E bash -
 
-sudo apt-get update
-sudo apt-get --force-yes -y upgrade   # dist-upgrade ?
+    sudo apt-get update
+    sudo apt-get --force-yes -y upgrade   # dist-upgrade ?
 
-sudo apt-get install --force-yes -y linux-image-extra-$(uname -r) apt-transport-https ca-certificates mongodb-org vim git python-dev libssl-dev memcached nodejs libffi-dev libmemcached-dev libxslt1-dev apparmor docker-engine
-sudo apt-get install --force-yes -y libtiff5-dev libjpeg8-dev zlib1g-dev libfreetype6-dev liblcms2-dev libwebp-dev tcl8.6-dev tk8.6-dev python-tk libvips-tools libglib2.0-dev libjpeg-dev libxml2-dev libpng12-dev autoconf automake libtool pkg-config libcairo2-dev libgdk-pixbuf2.0-dev libxml2-dev libsqlite3-dev
-sudo apt-get install --force-yes -y pandoc pandoc-citeproc
+    sudo apt-get install --force-yes -y linux-image-extra-$(uname -r) apt-transport-https ca-certificates mongodb-org vim git python-dev libssl-dev memcached nodejs libffi-dev libmemcached-dev libxslt1-dev apparmor docker-engine
+    sudo apt-get install --force-yes -y libtiff5-dev libjpeg8-dev zlib1g-dev libfreetype6-dev liblcms2-dev libwebp-dev tcl8.6-dev tk8.6-dev python-tk libvips-tools libglib2.0-dev libjpeg-dev libxml2-dev libpng12-dev autoconf automake libtool pkg-config libcairo2-dev libgdk-pixbuf2.0-dev libxml2-dev libsqlite3-dev
+    sudo apt-get install --force-yes -y pandoc pandoc-citeproc
 
 wget -O get-pip.py https://bootstrap.pypa.io/get-pip.py
 sudo python get-pip.py
