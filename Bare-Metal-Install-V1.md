@@ -52,7 +52,7 @@ I am running this line by line, I attached the SH file as well although this has
     sudo ldconfig
     cd $main_path
 
-    # Build libtiff so it will use our openjpeg
+# Build libtiff so it will use our openjpeg
     cd $build_path
     wget http://download.osgeo.org/libtiff/tiff-4.0.3.tar.gz
     tar -zxf tiff-4.0.3.tar.gz
@@ -64,30 +64,30 @@ I am running this line by line, I attached the SH file as well although this has
     cd $main_path
 
 # Build OpenSlide ourselves so that it will use our libtiff
-cd $build_path
-wget -O openslide-3.4.1.tar.gz https://github.com/openslide/openslide/archive/v3.4.1.tar.gz
-tar -zxf openslide-3.4.1.tar.gz
-cd openslide-3.4.1
-autoreconf -i
-./configure
-make
-sudo make install
-sudo ldconfig
-cd $main_path
+    cd $build_path
+    wget -O openslide-3.4.1.tar.gz https://github.com/openslide/openslide/archive/v3.4.1.tar.gz
+    tar -zxf openslide-3.4.1.tar.gz
+    cd openslide-3.4.1
+    autoreconf -i
+    ./configure
+    make
+    sudo make install
+    sudo ldconfig
+    cd $main_path
 
-girder_worker_path=$main_path/girder_worker
-git clone https://github.com/girder/girder_worker.git $girder_worker_path && git -C $girder_worker_path checkout $GIRDER_WORKER_VERSION
+    girder_worker_path=$main_path/girder_worker
+    git clone https://github.com/girder/girder_worker.git $girder_worker_path && git -C $girder_worker_path checkout $GIRDER_WORKER_VERSION
 
-cd $girder_path/plugins
-git clone https://github.com/DigitalSlideArchive/HistomicsTK.git && git -C HistomicsTK checkout b409ae609517157c61a5291d1e381e0211226a57
-git clone https://github.com/DigitalSlideArchive/large_image.git && git -C large_image checkout 6d8f97dc16edc9a9a3ee00f7a37beaa9cb452393
-git clone https://github.com/DigitalSlideArchive/digital_slide_archive.git && git -C digital_slide_archive checkout eebce0f92db990db394a2d2dd445d7cf019d9fda
+    cd $girder_path/plugins
+    git clone https://github.com/DigitalSlideArchive/HistomicsTK.git && git -C HistomicsTK checkout b409ae609517157c61a5291d1e381e0211226a57
+    git clone https://github.com/DigitalSlideArchive/large_image.git && git -C large_image checkout 6d8f97dc16edc9a9a3ee00f7a37beaa9cb452393
+    git clone https://github.com/DigitalSlideArchive/digital_slide_archive.git && git -C digital_slide_archive checkout eebce0f92db990db394a2d2dd445d7cf019d9fda
 
-cp $girder_path/plugins/HistomicsTK/plugin_tests/data/girder_worker.cfg $girder_worker_path/girder_worker/worker.local.cfg
+    cp $girder_path/plugins/HistomicsTK/plugin_tests/data/girder_worker.cfg       $girder_worker_path/girder_worker/worker.local.cfg
 
-cd $main_path
+   cd $main_path
 
-sudo npm install -g npm
+   sudo npm install -g npm
 npm --version
 
 wget -O $build_path/install_miniconda.sh https://repo.continuum.io/miniconda/Miniconda-latest-Linux-x86_64.sh
