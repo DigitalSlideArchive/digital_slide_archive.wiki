@@ -48,20 +48,20 @@ I am running this line by line, I attached the SH file as well although this has
     cd openjpeg-version.1.5.2
     cmake .
     make
-sudo make install
-sudo ldconfig
-cd $main_path
+    sudo make install
+    sudo ldconfig
+    cd $main_path
 
-# Build libtiff so it will use our openjpeg
-cd $build_path
-wget http://download.osgeo.org/libtiff/tiff-4.0.3.tar.gz
-tar -zxf tiff-4.0.3.tar.gz
-cd tiff-4.0.3
-./configure
-make
-sudo make install
-sudo ldconfig
-cd $main_path
+    # Build libtiff so it will use our openjpeg
+    cd $build_path
+    wget http://download.osgeo.org/libtiff/tiff-4.0.3.tar.gz
+    tar -zxf tiff-4.0.3.tar.gz
+    cd tiff-4.0.3
+    ./configure
+    make
+    sudo make install
+    sudo ldconfig
+    cd $main_path
 
 # Build OpenSlide ourselves so that it will use our libtiff
 cd $build_path
