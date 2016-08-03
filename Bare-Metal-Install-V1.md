@@ -75,6 +75,7 @@ I am running this line by line, I attached the SH file as well although this has
     sudo ldconfig
     cd $main_path
 
+#set up girder workers
     girder_worker_path=$main_path/girder_worker
     git clone https://github.com/girder/girder_worker.git $girder_worker_path && git -C $girder_worker_path checkout $GIRDER_WORKER_VERSION
 
@@ -87,17 +88,19 @@ I am running this line by line, I attached the SH file as well although this has
 
    cd $main_path
 
+#Install npm
    sudo npm install -g npm
-npm --version
+   npm --version
 
-wget -O $build_path/install_miniconda.sh https://repo.continuum.io/miniconda/Miniconda-latest-Linux-x86_64.sh
-bash $build_path/install_miniconda.sh -b -p $build_path/miniconda
-source $build_path/miniconda/bin/activate $build_path/miniconda
-conda update --yes --all
-conda config --add channels https://conda.binstar.org/cdeepakroy
-conda install --yes libgfortran==1.0 setuptools==19.4 --file $girder_path/plugins/HistomicsTK/requirements_c_conda.txt
+#install conda/python dsitro
+   wget -O $build_path/install_miniconda.sh https://repo.continuum.io/miniconda/Miniconda-latest-Linux-x86_64.sh
+   bash $build_path/install_miniconda.sh -b -p $build_path/miniconda
+   source $build_path/miniconda/bin/activate $build_path/miniconda
+   conda update --yes --all
+   conda config --add channels https://conda.binstar.org/cdeepakroy
+   conda install --yes libgfortran==1.0 setuptools==19.4 --file $girder_path/plugins/HistomicsTK/requirements_c_conda.txt
 
-pip install --user -U setuptools==19.4
+   pip install --user -U setuptools==19.4
 
 pip install --user -U pip virtualenv
 
