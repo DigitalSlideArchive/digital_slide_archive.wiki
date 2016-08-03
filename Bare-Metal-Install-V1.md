@@ -15,6 +15,7 @@ I am running this line by line, I attached the SH file as well although this has
     sudo apt-get update
     sudo apt-get --force-yes -y upgrade   # dist-upgrade ?
 
+#install dependencies
     sudo apt-get install --force-yes -y linux-image-extra-$(uname -r) apt-transport-https ca-certificates mongodb-org vim git python-dev libssl-dev memcached nodejs libffi-dev libmemcached-dev libxslt1-dev apparmor docker-engine
     sudo apt-get install --force-yes -y libtiff5-dev libjpeg8-dev zlib1g-dev libfreetype6-dev liblcms2-dev libwebp-dev tcl8.6-dev tk8.6-dev python-tk libvips-tools libglib2.0-dev libjpeg-dev libxml2-dev libpng12-dev autoconf automake libtool pkg-config libcairo2-dev libgdk-pixbuf2.0-dev libxml2-dev libsqlite3-dev
     sudo apt-get install --force-yes -y pandoc pandoc-citeproc
@@ -36,6 +37,10 @@ I am running this line by line, I attached the SH file as well although this has
 
     build_path=$main_path/build
     mkdir $build_path
+
+
+
+
 
     CACHE=$build_path CMAKE_VERSION=3.1.0 CMAKE_SHORT_VERSION=3.1 source $girder_path/scripts/install_cmake.sh
     cmake --version
@@ -102,16 +107,16 @@ I am running this line by line, I attached the SH file as well although this has
 
    pip install --user -U setuptools==19.4
 
-pip install --user -U pip virtualenv
+   pip install --user -U pip virtualenv
 
-pip install --user numpy==1.10.2  # needed because libtiff doesn't install correctly without it.  This ensures we have the same version for libtiff as for the project.
+   pip install --user numpy==1.10.2  # needed because libtiff doesn't install correctly without it.  This ensures we have the same version for libtiff as for the project.
 
-cd $girder_path
-pip install --user -U -r requirements.txt -r requirements-dev.txt -e .[plugins]
-pip install --user -U -r plugins/large_image/requirements.txt
-pip install --user -U -r plugins/digital_slide_archive/requirements.txt
-pip install --user -U -r plugins/HistomicsTK/requirements.txt -r plugins/HistomicsTK/requirements_dev.txt -r plugins/HistomicsTK/requirements_c.txt
-pip install --user -U -r $girder_worker_path/requirements.txt -r $girder_worker_path/girder_worker/plugins/girder_io/requirements.txt
+   cd $girder_path
+   pip install --user -U -r requirements.txt -r requirements-dev.txt -e .[plugins]
+   pip install --user -U -r plugins/large_image/requirements.txt
+   pip install --user -U -r plugins/digital_slide_archive/requirements.txt
+   pip install --user -U -r plugins/HistomicsTK/requirements.txt -r plugins/HistomicsTK/requirements_dev.txt -r plugins/HistomicsTK/requirements_c.txt
+   pip install --user -U -r $girder_worker_path/requirements.txt -r $girder_worker_path/girder_worker/plugins/girder_io/requirements.txt
 
 python -c "import openslide;print openslide.__version__"
 
@@ -122,6 +127,16 @@ npm install
 
 # This stuff should be put in a screen session or nohup
 
+##going to do this ins a screen, so need to redo declartions so it works
+
+screen
+    main_path=/var/local/dsa
+    girder_path=$main_path/girder
+    build_path=$main_path/build
+    girder_worker_path=$main_path/girder_worker
+
+
+source $build_path/miniconda/bin/activate $build_path/miniconda
 cd $girder_worker_path
 python -m girder_worker &
 
