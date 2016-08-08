@@ -27,9 +27,12 @@ I am running this line by line, I attached the SH file as well although this has
     ## I changed this to install to /var/local/dsa
     #main_path=$HOME
     main_path=/var/local/dsa
-    sudo chown dgutman:dgutman $main_path
+    sudo mkdir $main_path
+    sudo chown $USER:$USER $main_path #in my case/beomces dgutman/dgutman
     GIRDER_VERSION=f6d29825c42295ca29e45a0f1164ffb070bc795c
     GIRDER_WORKER_VERSION=508693448f97d4b8ee229429c4db6a89e4aa0d58
+    #TO DO:  How do we later upgrade/update to the latest versions of these packages
+   
 
     girder_path=$main_path/girder
     mkdir $girder_path
@@ -100,6 +103,15 @@ I am running this line by line, I attached the SH file as well although this has
 #install conda/python dsitro
    wget -O $build_path/install_miniconda.sh https://repo.continuum.io/miniconda/Miniconda-latest-Linux-x86_64.sh
    bash $build_path/install_miniconda.sh -b -p $build_path/miniconda
+#### VERY IMPORTANT NOTE/ERROR HERE
+#installation finished.
+#WARNING:
+#    You currently have a PYTHONPATH environment variable set. This may cause
+#    unexpected behavior when running the Python interpreter in Miniconda2.
+#    For best results, please verify that your PYTHONPATH only points to
+#    directories of packages that are compatible with the Python interpreter
+#    in Miniconda2: /var/local/dsa/build/miniconda
+
    source $build_path/miniconda/bin/activate $build_path/miniconda
    conda update --yes --all
    conda config --add channels https://conda.binstar.org/cdeepakroy
@@ -138,11 +150,13 @@ screen
 
 source $build_path/miniconda/bin/activate $build_path/miniconda
 cd $girder_worker_path
-python -m girder_worker &
+python -m girder_worker  ### or could use a & if not in a screen
 
 # Run girder
+## Need to add the user running girder to the docker group
+sudo usermod -aG docker $USER
 cd $girder_path
-python -m girder &
+python -m girder 
 
 # Create user(s)
 # Turn on plugins
