@@ -31,3 +31,5 @@ We will leave the default configuration for nginx (`sites-available/default`) as
         }
     }
 
+To create a subdomain, let us say adrc.digitalslidearchive.emory.edu we will create a new configuration file in `sites-available` and we will call it `adrc`
+ 
