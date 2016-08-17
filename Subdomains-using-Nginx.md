@@ -8,4 +8,4 @@ Install Nginx
 
     sudo apt-get install nginx
 
-
+The nginx configurations are located in `/etc/nginx/`
