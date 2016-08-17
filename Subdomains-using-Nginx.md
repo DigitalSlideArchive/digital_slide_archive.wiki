@@ -48,3 +48,9 @@ To create a subdomain, let us say adrc.digitalslidearchive.emory.edu we will cre
         }
     }
  
+The configurations above there are three lines we need to pay attention to:
+
+`server_name adrc.digitalslidearchive.emory.edu;` this specifies the subdomain URL
+`proxy_pass http://127.0.0.1:8000/;` this is optional and uncomment it if you want to pass the requests to a specific domain or port. If you can to use port 8080, then change port 8000 to 8080, etc.
+
+
