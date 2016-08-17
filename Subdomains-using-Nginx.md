@@ -8,4 +8,4 @@ Install Nginx
 
     sudo apt-get install nginx
 
-The nginx configurations are located in `/etc/nginx/`
+The nginx configurations are located in `/etc/nginx/` under which you will find `sites-available` and `sites-enabled`
