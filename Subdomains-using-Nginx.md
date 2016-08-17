@@ -31,5 +31,20 @@ We will leave the default configuration for nginx (`sites-available/default`) as
         }
     }
 
-To create a subdomain, let us say adrc.digitalslidearchive.emory.edu we will create a new configuration file in `sites-available` and we will call it `adrc`
+To create a subdomain, let us say adrc.digitalslidearchive.emory.edu we will create a new configuration file in `sites-available` and we will call it `adrc`.
+
+    server {
+        listen 80;
+        #listen [::]:80 default_server ipv6only=on;
+
+        root /usr/share/nginx/html/adrc;
+        index index.html index.htm;
+
+        # Make site accessible from http://localhost/
+        server_name adrc.digitalslidearchive.emory.edu;
+
+        location / {
+            # proxy_pass http://127.0.0.1:8000/;
+        }
+    }
  
