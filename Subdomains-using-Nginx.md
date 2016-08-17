@@ -8,4 +8,26 @@ Install Nginx
 
     sudo apt-get install nginx
 
-The nginx configurations are located in `/etc/nginx/` under which you will find `sites-available` and `sites-enabled`
+The nginx configurations are located in `/etc/nginx/` under which you will find `sites-available` and `sites-enabled`. `sites-available` contains the configurations for the available sites and `sites-enabled` contains symbolic links to sites in `sites-available`. 
+
+We will leave the default configuration for nginx (`sites-available/default`) as is which looks like the follow
+
+    server {
+        listen 80 default_server;
+        listen [::]:80 default_server ipv6only=on;
+
+        root /usr/share/nginx/html;
+        index index.html index.htm;
+
+        # Make site accessible from http://localhost/
+        server_name localhost;
+
+        location / {
+            # First attempt to serve request as file, then
+            # as directory, then fall back to displaying a 404.
+            try_files $uri $uri/ =404;
+            # Uncomment to enable naxsi on this location
+            # include /etc/nginx/naxsi.rules
+        }
+    }
+
