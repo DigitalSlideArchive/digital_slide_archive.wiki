@@ -56,4 +56,10 @@ The configurations above there are three lines we need to pay attention to:
 
 `root /usr/share/nginx/html/adrc;` if you do not specify a proxy pass, then you should specify a root directory for the subdomain. In here we created `adrc` directory that corresponds to the `adrc` subdomain.
 
+When done creating the subdomain configuration file, we need to create a symbolic link to it in `sites-enabled`
 
+    sudo ln -s /etc/nginx/sites-available/adrc /etc/nginx/sites-enabled/adrc
+
+Restart Ngnix
+
+    sudo service restart nginx 
